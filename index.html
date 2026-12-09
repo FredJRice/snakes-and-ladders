@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Snakes &amp; Ladders</title>
+
+  <!-- Inline PWA & Home Screen Meta Tags -->
+  <meta name="theme-color" content="#16a34a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Snakes &amp; Ladders" />
+  <meta name="application-name" content="Snakes &amp; Ladders" />
+
+  <!-- Inline SVG App Icon (Apple Touch Icon & Standard Icon) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322c55e'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='28' fill='url(%23bg)'/%3E%3Crect x='22' y='24' width='12' height='72' rx='6' fill='%23bef264' stroke='%23365314' stroke-width='3'/%3E%3Crect x='54' y='24' width='12' height='72' rx='6' fill='%23bef264' stroke='%23365314' stroke-width='3'/%3E%3Crect x='22' y='40' width='44' height='9' rx='4' fill='%23d9f99d' stroke='%23365314' stroke-width='2.5'/%3E%3Crect x='22' y='68' width='44' height='9' rx='4' fill='%23d9f99d' stroke='%23365314' stroke-width='2.5'/%3E%3Cpath d='M84 32 C102 44, 68 62, 90 88' fill='none' stroke='%23fb923c' stroke-width='12' stroke-linecap='round'/%3E%3Ccircle cx='84' cy='30' r='9' fill='%23f97316' stroke='%231e293b' stroke-width='2.5'/%3E%3Ccircle cx='81' cy='28' r='2.5' fill='%23fff'/%3E%3Ccircle cx='87' cy='28' r='2.5' fill='%23fff'/%3E%3C/svg%3E"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322c55e'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='28' fill='url(%23bg)'/%3E%3Crect x='22' y='24' width='12' height='72' rx='6' fill='%23bef264' stroke='%23365314' stroke-width='3'/%3E%3Crect x='54' y='24' width='12' height='72' rx='6' fill='%23bef264' stroke='%23365314' stroke-width='3'/%3E%3Crect x='22' y='40' width='44' height='9' rx='4' fill='%23d9f99d' stroke='%23365314' stroke-width='2.5'/%3E%3Crect x='22' y='68' width='44' height='9' rx='4' fill='%23d9f99d' stroke='%23365314' stroke-width='2.5'/%3E%3Cpath d='M84 32 C102 44, 68 62, 90 88' fill='none' stroke='%23fb923c' stroke-width='12' stroke-linecap='round'/%3E%3Ccircle cx='84' cy='30' r='9' fill='%23f97316' stroke='%231e293b' stroke-width='2.5'/%3E%3Ccircle cx='81' cy='28' r='2.5' fill='%23fff'/%3E%3Ccircle cx='87' cy='28' r='2.5' fill='%23fff'/%3E%3C/svg%3E"
+  />
+
+  <!-- Inline Web App Manifest via Data URI -->
+  <link
+    rel="manifest"
+    href="data:application/manifest+json,%7B%22name%22%3A%22Snakes%20%26%20Ladders%22%2C%22short_name%22%3A%22Snakes%26Ladders%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23fef9c3%22%2C%22theme_color%22%3A%22%2316a34a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%20120%27%253E%253Crect%20width%3D%27120%27%20height%3D%27120%27%20rx%3D%2728%27%20fill%3D%27%252316a34a%27%2F%3E%253Ctext%20x%3D%2760%27%20y%3D%2778%27%20font-size%3D%2762%27%20text-anchor%3D%27middle%27%253E%25F0%259F%2590%258D%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Fredoka', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(165deg, #fef3c7 0%, #dcfce7 48%, #dbeafe 100%);
+      min-height: 100dvh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      color: #1e293b;
+    }
+
+    /* Tactile 3D-style game buttons */
+    .btn-game {
+      transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.1s ease;
+    }
+    .btn-game:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+    .btn-game:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Board frame with warm wooden/jungle border */
+    .board-frame {
+      background: linear-gradient(145deg, #854d0e, #713f12);
+      padding: 8px;
+      border-radius: 18px;
+      box-shadow:
+        0 14px 30px -6px rgba(113, 63, 18, 0.35),
+        inset 0 2px 3px rgba(255, 255, 255, 0.25);
+      width: min(94vw, 500px);
+      aspect-ratio: 1 / 1;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .board-frame {
+        padding: 10px;
+        border-radius: 22px;
+        width: min(calc(100dvh - 36px), calc(100vw - 330px), 780px);
+      }
+    }
+
+    #gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 12px;
+      background: #fffbeb;
+    }
+
+    /* Dice tumble animation */
+    @keyframes diceTumble {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-18deg) scale(1.12); }
+      50% { transform: rotate(16deg) scale(1.15); }
+      75% { transform: rotate(-10deg) scale(1.08); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .dice-rolling {
+      animation: diceTumble 0.45s ease-in-out infinite;
+    }
+
+    /* Custom modal backdrop */
+    .modal-backdrop {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+    }
+  </style>
+</head>
+<body class="py-2 px-3 md:py-4 md:px-5">
+
+  <!-- Adaptive Layout Shell: Stacked on Phone, Left Sidebar + Full-Height Board on iPad/Tablet -->
+  <div class="w-full max-w-[1160px] flex-1 md:flex-initial flex flex-col md:flex-row items-center justify-between md:justify-center gap-2 md:gap-6">
+
+    <!-- Left-Hand Sidebar on iPad (Transparent wrapper on mobile so top/board/bottom order stays natural) -->
+    <aside class="contents md:flex md:flex-col md:justify-between md:w-[280px] lg:w-[300px] md:self-stretch md:max-h-[780px] md:bg-white/60 md:backdrop-blur-md md:rounded-3xl md:p-4 md:border md:border-white/80 md:shadow-lg">
+
+      <!-- Top Group in Sidebar: Title, Controls & Player Cards -->
+      <div class="contents md:flex md:flex-col md:gap-3.5">
+        <!-- Top Header & Controls -->
+        <header class="w-full max-w-[500px] md:max-w-none flex flex-wrap items-center justify-between gap-2 mb-1.5 md:mb-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-md text-white font-bold text-lg border-2 border-white shrink-0">
+              🐍
+            </div>
+            <div class="min-w-0">
+              <h1 class="text-lg sm:text-xl font-bold leading-tight text-slate-800 tracking-tight truncate">Snakes &amp; Ladders</h1>
+              <p class="text-[11px] font-medium text-emerald-700 leading-none">Race to 100!</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0 md:w-full md:justify-between md:pt-1">
+            <!-- Mode Toggle (2P vs CPU) -->
+            <button id="modeBtn" type="button" class="btn-game px-2.5 py-1.5 md:flex-1 md:justify-center rounded-xl bg-white/90 hover:bg-white text-xs font-semibold text-slate-700 shadow-sm border border-slate-200 flex items-center gap-1 whitespace-nowrap" title="Switch Opponent">
+              <span id="modeIcon">🤖</span>
+              <span id="modeLabel">vs CPU</span>
+            </button>
+
+            <!-- Sound Toggle -->
+            <button id="soundBtn" type="button" class="btn-game w-8 h-8 rounded-xl bg-white/90 hover:bg-white text-sm shadow-sm border border-slate-200 flex items-center justify-center shrink-0" title="Toggle Sound">
+              🔊
+            </button>
+
+            <!-- Reset Button -->
+            <button id="resetBtn" type="button" class="btn-game px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-xs font-semibold text-amber-900 shadow-sm border border-amber-300 whitespace-nowrap" title="Start New Game">
+              New
+            </button>
+          </div>
+        </header>
+
+        <!-- Player Status Cards -->
+        <section class="w-full max-w-[500px] md:max-w-none grid grid-cols-2 md:grid-cols-1 gap-2 mb-2 md:mb-0">
+          <!-- Player 1 Card -->
+          <div id="p1Card" class="rounded-2xl p-2 md:p-3 bg-white/95 border-2 border-rose-500 shadow-md transition-all flex items-center justify-between gap-1.5 min-w-0">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 md:w-9 md:h-9 rounded-full bg-rose-100 border-2 border-rose-500 flex items-center justify-center shrink-0 text-base">
+                🦊
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs md:text-sm font-bold text-rose-600 truncate">Player 1 (Fox)</div>
+                <div class="text-[11px] md:text-xs font-medium text-slate-500 whitespace-nowrap">Tile <span id="p1Tile" class="font-bold text-slate-800">1</span></div>
+              </div>
+            </div>
+            <span id="p1TurnBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-500 text-white shrink-0">
+              Turn
+            </span>
+          </div>
+
+          <!-- Player 2 Card -->
+          <div id="p2Card" class="rounded-2xl p-2 md:p-3 bg-white/75 border-2 border-transparent shadow-sm transition-all flex items-center justify-between gap-1.5 min-w-0">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 md:w-9 md:h-9 rounded-full bg-sky-100 border-2 border-sky-500 flex items-center justify-center shrink-0 text-base">
+                🐸
+              </div>
+              <div class="min-w-0">
+                <div id="p2Name" class="text-xs md:text-sm font-bold text-sky-600 truncate">CPU (Frog)</div>
+                <div class="text-[11px] md:text-xs font-medium text-slate-500 whitespace-nowrap">Tile <span id="p2Tile" class="font-bold text-slate-800">1</span></div>
+              </div>
+            </div>
+            <span id="p2TurnBadge" class="hidden text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500 text-white shrink-0">
+              Turn
+            </span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom Action & Status Dock (Stays at bottom on mobile, docks at bottom of left sidebar on iPad) -->
+      <footer class="order-3 md:order-none w-full max-w-[500px] md:max-w-none mt-2 md:mt-0 flex flex-col gap-2.5">
+        <!-- Live Status Toast / Announcer -->
+        <div id="statusBanner" class="w-full py-1.5 md:py-2.5 px-3 rounded-xl md:rounded-2xl bg-white/95 border border-slate-200/80 shadow-sm text-center text-xs sm:text-sm font-semibold text-slate-700 min-h-[34px] md:min-h-[54px] flex items-center justify-center">
+          Tap "Roll Dice" to begin!
+        </div>
+
+        <!-- Big Tactile Roll Dice Controls -->
+        <div class="flex items-center justify-center gap-3 pb-1 md:pb-0">
+          <button id="rollBtn" type="button" class="btn-game flex-1 max-w-[320px] md:max-w-none py-2.5 md:py-3.5 px-5 rounded-2xl bg-gradient-to-b from-amber-400 to-orange-500 text-white font-bold text-base sm:text-lg shadow-[0_5px_0_#c2410c] border-2 border-amber-200 flex items-center justify-center gap-3">
+            <!-- SVG Die Face -->
+            <div id="diceBox" class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-white shadow-inner border-2 border-orange-200 flex items-center justify-center shrink-0">
+              <svg id="diceSvg" viewBox="0 0 60 60" class="w-8 h-8 md:w-9 md:h-9">
+                <!-- Pips rendered dynamically -->
+              </svg>
+            </div>
+            <span id="rollBtnText" class="tracking-wide drop-shadow-sm whitespace-nowrap">ROLL DICE</span>
+          </button>
+        </div>
+      </footer>
+
+    </aside>
+
+    <!-- Main Game Board -->
+    <main class="order-2 md:order-none board-frame my-auto md:my-0">
+      <canvas id="gameCanvas"></canvas>
+    </main>
+
+  </div>
+
+  <!-- Victory Celebration Modal -->
+  <div id="winModal" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-4 border-amber-300 transform scale-100 transition-transform">
+      <div id="winEmoji" class="text-6xl mb-2 animate-bounce">🏆</div>
+      <h2 id="winTitle" class="text-2xl font-bold text-slate-800 mb-1">Player 1 Wins!</h2>
+      <p id="winSubtitle" class="text-sm text-slate-600 mb-5">Reached tile 100 first in an epic climb!</p>
+      <button id="playAgainBtn" type="button" class="btn-game w-full py-3 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-bold text-base shadow-[0_5px_0_#047857] border-2 border-emerald-200">
+        Play Again
+      </button>
+    </div>
+  </div>
+
+  <!-- Snake Escape Maths Challenge Modal -->
+  <div id="mathModal" class="fixed inset-0 modal-backdrop hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 text-center shadow-2xl border-4 border-amber-400 relative overflow-hidden">
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">
+          🐍 Snake Dodge!
+        </span>
+        <span id="mathTimerText" class="text-sm font-bold text-amber-600 tabular-nums">
+          3.0s
+        </span>
+      </div>
+
+      <!-- 3-Second Countdown Progress Bar -->
+      <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-4">
+        <div id="mathTimerBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 rounded-full" style="width: 100%;"></div>
+      </div>
+
+      <p id="mathWhoLabel" class="text-xs font-semibold text-slate-500 mb-1">
+        Answer fast to stay on the snake's head!
+      </p>
+
+      <h3 id="mathQuestionText" class="text-2xl sm:text-3xl font-bold text-slate-800 mb-4 tracking-tight">
+        What is 9 x 9 ?
+      </h3>
+
+      <!-- 4 Multiple Choice Buttons (2x2 Grid) -->
+      <div id="mathOptionsGrid" class="grid grid-cols-2 gap-2.5 mb-3">
+        <button type="button" class="math-opt btn-game py-3 px-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 text-xl font-bold text-slate-800 shadow-sm"></button>
+        <button type="button" class="math-opt btn-game py-3 px-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 text-xl font-bold text-slate-800 shadow-sm"></button>
+        <button type="button" class="math-opt btn-game py-3 px-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 text-xl font-bold text-slate-800 shadow-sm"></button>
+        <button type="button" class="math-opt btn-game py-3 px-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 text-xl font-bold text-slate-800 shadow-sm"></button>
+      </div>
+
+      <!-- Result Feedback Banner -->
+      <div id="mathFeedback" class="min-h-[24px] text-sm font-bold text-slate-700"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. SOUND EFFECTS ENGINE (Web Audio API)
+    // ==========================================
+    class SoundFX {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playTone(freq, type = 'sine', duration = 0.12, volume = 0.18, slideTo = null) {
+        if (this.muted) return;
+        try {
+          this.ensureContext();
+          if (!this.ctx) return;
+
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          if (slideTo) {
+            osc.frequency.exponentialRampToValueAtTime(slideTo, this.ctx.currentTime + duration);
+          }
+
+          gain.gain.setValueAtTime(volume, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch (e) {
+          // Ignore audio errors on restricted devices
+        }
+      }
+
+      diceTick() {
+        this.playTone(420 + Math.random() * 180, 'triangle', 0.05, 0.12);
+      }
+
+      hop(stepIndex = 0) {
+        const base = 330 + (stepIndex % 6) * 45;
+        this.playTone(base, 'sine', 0.11, 0.18, base * 1.35);
+      }
+
+      ladderClimb() {
+        const notes = [392, 494, 587, 784];
+        notes.forEach((n, idx) => {
+          setTimeout(() => this.playTone(n, 'triangle', 0.14, 0.16), idx * 90);
+        });
+      }
+
+      snakeSlide() {
+        this.playTone(540, 'sawtooth', 0.55, 0.12, 135);
+      }
+
+      winFanfare() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => {
+          setTimeout(() => this.playTone(n, 'triangle', 0.28, 0.2), idx * 120);
+        });
+      }
+
+      mathSaved() {
+        this.playTone(587.33, 'triangle', 0.14, 0.18);
+        setTimeout(() => this.playTone(880, 'triangle', 0.22, 0.2), 110);
+      }
+
+      timerTick() {
+        this.playTone(760, 'sine', 0.04, 0.07);
+      }
+    }
+
+    const sfx = new SoundFX();
+
+    // ==========================================
+    // 2. BOARD CONFIGURATION (1 TO 100)
+    // ==========================================
+    const LADDERS = [
+      { start: 2,  end: 21 },
+      { start: 8,  end: 30 },
+      { start: 16, end: 37 },
+      { start: 27, end: 69 },
+      { start: 45, end: 55 },
+      { start: 41, end: 62 },
+      { start: 65, end: 97 },
+      { start: 73, end: 94 }
+    ];
+
+    const SNAKES = [
+      { head: 43, tail: 1,  body: '#fb923c', belly: '#c084fc', stripe: '#9a3412' },
+      { head: 14, tail: 4,  body: '#ef4444', belly: '#fde047', stripe: '#7f1d1d' },
+      { head: 28, tail: 10, body: '#f97316', belly: '#38bdf8', stripe: '#7c2d12' },
+      { head: 47, tail: 18, body: '#22c55e', belly: '#ef4444', stripe: '#14532d' },
+      { head: 77, tail: 26, body: '#38bdf8', belly: '#fde047', stripe: '#0369a1' },
+      { head: 51, tail: 31, body: '#84cc16', belly: '#fde047', stripe: '#365314' },
+      { head: 68, tail: 33, body: '#06b6d4', belly: '#f43f5e', stripe: '#164e63' },
+      { head: 63, tail: 39, body: '#f472b6', belly: '#bae6fd', stripe: '#9d174d' },
+      { head: 95, tail: 53, body: '#3b82f6', belly: '#fb923c', stripe: '#1e3a8a' },
+      { head: 83, tail: 58, body: '#a855f7', belly: '#fde047', stripe: '#581c87' },
+      { head: 93, tail: 66, body: '#4ade80', belly: '#ef4444', stripe: '#166534' },
+      { head: 90, tail: 70, body: '#9333ea', belly: '#fb923c', stripe: '#4c1d95' },
+      { head: 99, tail: 80, body: '#ef4444', belly: '#fde047', stripe: '#991b1b' }
+    ];
+
+    const TILE_COLORS = [
+      '#fef08a', // Sunny Yellow
+      '#bbf7d0', // Mint Green
+      '#bae6fd', // Sky Blue
+      '#fbcfe8', // Bubblegum Pink
+      '#fed7aa', // Warm Peach
+      '#ddd6fe'  // Soft Lavender
+    ];
+
+    // ==========================================
+    // 3. GAME STATE & DOM REFERENCES
+    // ==========================================
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const rollBtn = document.getElementById('rollBtn');
+    const rollBtnText = document.getElementById('rollBtnText');
+    const diceBox = document.getElementById('diceBox');
+    const diceSvg = document.getElementById('diceSvg');
+    const statusBanner = document.getElementById('statusBanner');
+
+    const modeBtn = document.getElementById('modeBtn');
+    const modeIcon = document.getElementById('modeIcon');
+    const modeLabel = document.getElementById('modeLabel');
+    const soundBtn = document.getElementById('soundBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    const p1Card = document.getElementById('p1Card');
+    const p2Card = document.getElementById('p2Card');
+    const p1TileEl = document.getElementById('p1Tile');
+    const p2TileEl = document.getElementById('p2Tile');
+    const p2NameEl = document.getElementById('p2Name');
+    const p1TurnBadge = document.getElementById('p1TurnBadge');
+    const p2TurnBadge = document.getElementById('p2TurnBadge');
+
+    const winModal = document.getElementById('winModal');
+    const winEmoji = document.getElementById('winEmoji');
+    const winTitle = document.getElementById('winTitle');
+    const winSubtitle = document.getElementById('winSubtitle');
+    const playAgainBtn = document.getElementById('playAgainBtn');
+
+    const mathModal = document.getElementById('mathModal');
+    const mathTimerText = document.getElementById('mathTimerText');
+    const mathTimerBar = document.getElementById('mathTimerBar');
+    const mathWhoLabel = document.getElementById('mathWhoLabel');
+    const mathQuestionText = document.getElementById('mathQuestionText');
+    const mathOptionBtns = Array.from(document.querySelectorAll('.math-opt'));
+    const mathFeedback = document.getElementById('mathFeedback');
+
+    let boardSize = 400;
+    let tileSize = 40;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    let vsCpu = true;
+    let currentTurn = 0; // 0 = Player 1, 1 = Player 2 / CPU
+    let isAnimating = false;
+    let gameOver = false;
+    let diceValue = 6;
+
+    // Animation states
+    let activeSnakeIndex = -1;
+    let activeLadderIndex = -1;
+    let confetti = [];
+
+    const players = [
+      {
+        id: 0,
+        name: 'Player 1',
+        animal: 'fox',
+        tile: 1,
+        x: 0,
+        y: 0,
+        hopOffset: 0,
+        scaleX: 1,
+        scaleY: 1,
+        color: '#f43f5e'
+      },
+      {
+        id: 1,
+        name: 'CPU',
+        animal: 'frog',
+        tile: 1,
+        x: 0,
+        y: 0,
+        hopOffset: 0,
+        scaleX: 1,
+        scaleY: 1,
+        color: '#0ea5e9'
+      }
+    ];
+
+    // ==========================================
+    // 4. COORDINATE MAPPING (ZIG-ZAG 1..100)
+    // ==========================================
+    function getTileCenter(tileNumber) {
+      const clamped = Math.max(1, Math.min(100, tileNumber));
+      const idx = clamped - 1;
+      const rowFromBottom = Math.floor(idx / 10);
+      const colInRow = idx % 10;
+
+      // Even rows from bottom go Left->Right; Odd rows go Right->Left
+      const col = rowFromBottom % 2 === 0 ? colInRow : 9 - colInRow;
+      const rowFromTop = 9 - rowFromBottom;
+
+      return {
+        x: (col + 0.5) * tileSize,
+        y: (rowFromTop + 0.5) * tileSize
+      };
+    }
+
+    function syncPlayerPositionsToTiles() {
+      players.forEach((p, idx) => {
+        const pos = getTileCenter(p.tile);
+        const sameTile = players[0].tile === players[1].tile;
+        const offsetX = sameTile ? (idx === 0 ? -tileSize * 0.17 : tileSize * 0.17) : 0;
+        const offsetY = sameTile ? (idx === 0 ? -tileSize * 0.06 : tileSize * 0.08) : 0;
+        p.x = pos.x + offsetX;
+        p.y = pos.y + offsetY;
+      });
+    }
+
+    // ==========================================
+    // 5. RESPONSIVE CANVAS RESIZING
+    // ==========================================
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      boardSize = rect.width;
+      tileSize = boardSize / 10;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.round(boardSize * dpr);
+      canvas.height = Math.round(boardSize * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (!isAnimating) {
+        syncPlayerPositionsToTiles();
+      }
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    // ==========================================
+    // 6. SVG DICE FACE RENDERER
+    // ==========================================
+    function renderDiceFace(val) {
+      const pipMap = {
+        1: [[30, 30]],
+        2: [[18, 18], [42, 42]],
+        3: [[16, 16], [30, 30], [44, 44]],
+        4: [[18, 18], [42, 18], [18, 42], [42, 42]],
+        5: [[18, 18], [42, 18], [30, 30], [18, 42], [42, 42]],
+        6: [[18, 16], [42, 16], [18, 30], [42, 30], [18, 44], [42, 44]]
+      };
+
+      const pips = pipMap[val] || pipMap[1];
+      diceSvg.innerHTML = pips
+        .map(
+          ([cx, cy]) =>
+            `<circle cx="${cx}" cy="${cy}" r="5.2" fill="${val === 1 || val === 6 ? '#e11d48' : '#1e293b'}" />`
+        )
+        .join('');
+    }
+
+    // ==========================================
+    // 7. DRAWING: BOARD, BAMBOO LADDERS, SNAKES
+    // ==========================================
+    function drawBoard() {
+      for (let num = 1; num <= 100; num++) {
+        const center = getTileCenter(num);
+        const x = center.x - tileSize / 2;
+        const y = center.y - tileSize / 2;
+
+        // Colorful checkerboard pattern
+        const row = Math.floor((num - 1) / 10);
+        const col = (num - 1) % 10;
+        const colorIdx = (row * 3 + col) % TILE_COLORS.length;
+
+        ctx.fillStyle = num === 100 ? '#fde047' : TILE_COLORS[colorIdx];
+        ctx.fillRect(x, y, tileSize, tileSize);
+
+        // Subtle inner highlight & grid border
+        ctx.strokeStyle = 'rgba(120, 53, 15, 0.16)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x + 0.5, y + 0.5, tileSize - 1, tileSize - 1);
+
+        // Tile Number
+        ctx.fillStyle = num === 100 ? '#92400e' : 'rgba(30, 41, 59, 0.72)';
+        ctx.font = `700 ${Math.max(10, Math.round(tileSize * 0.27))}px Fredoka, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(String(num), x + tileSize * 0.1, y + tileSize * 0.08);
+
+        // Special icons on 1 (Start) and 100 (Crown)
+        if (num === 1) {
+          ctx.font = `${Math.round(tileSize * 0.34)}px sans-serif`;
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText('🚩', x + tileSize * 0.92, y + tileSize * 0.94);
+        } else if (num === 100) {
+          ctx.font = `${Math.round(tileSize * 0.44)}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('👑', center.x, center.y + tileSize * 0.12);
+        }
+      }
+    }
+
+    function drawBambooLadder(ladder, index, timeSec) {
+      const p1 = getTileCenter(ladder.start);
+      const p2 = getTileCenter(ladder.end);
+
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const len = Math.hypot(dx, dy);
+      const angle = Math.atan2(dy, dx);
+
+      // Gentle celebratory wobble when a player is climbing this ladder
+      const wobble = activeLadderIndex === index ? Math.sin(timeSec * 22) * 0.035 : 0;
+
+      ctx.save();
+      ctx.translate(p1.x, p1.y);
+      ctx.rotate(angle + wobble);
+
+      const railOffset = tileSize * 0.21;
+      const railThickness = Math.max(4, tileSize * 0.11);
+      const rungThickness = Math.max(3.5, tileSize * 0.085);
+
+      // Drop shadow for ladder depth
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.14)';
+      ctx.fillRect(0, -railOffset - railThickness / 2 + 3, len, railThickness);
+      ctx.fillRect(0, railOffset - railThickness / 2 + 3, len, railThickness);
+
+      // Rungs first (so bamboo rails overlap their ends cleanly)
+      const rungSpacing = tileSize * 0.42;
+      const numRungs = Math.max(2, Math.floor(len / rungSpacing));
+      for (let i = 1; i < numRungs; i++) {
+        const rx = (len / numRungs) * i;
+        ctx.fillStyle = '#d9f99d';
+        ctx.strokeStyle = '#3f6212';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.roundRect(rx - rungThickness / 2, -railOffset, rungThickness, railOffset * 2, 3);
+        ctx.fill();
+        ctx.stroke();
+
+        // Bamboo node ring on rung
+        ctx.beginPath();
+        ctx.moveTo(rx - rungThickness / 2, 0);
+        ctx.lineTo(rx + rungThickness / 2, 0);
+        ctx.strokeStyle = '#4d7c0f';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+
+      // Two Side Bamboo Rails
+      [-railOffset, railOffset].forEach((ry) => {
+        const grad = ctx.createLinearGradient(0, ry - railThickness / 2, 0, ry + railThickness / 2);
+        grad.addColorStop(0, '#bef264');
+        grad.addColorStop(0.5, '#84cc16');
+        grad.addColorStop(1, '#4d7c0f');
+
+        ctx.fillStyle = grad;
+        ctx.strokeStyle = '#365314';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(-2, ry - railThickness / 2, len + 4, railThickness, railThickness / 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Bamboo joint nodes along rail
+        const jointStep = tileSize * 0.65;
+        for (let jx = jointStep; jx < len - 6; jx += jointStep) {
+          ctx.beginPath();
+          ctx.moveTo(jx, ry - railThickness / 2);
+          ctx.lineTo(jx, ry + railThickness / 2);
+          ctx.strokeStyle = '#365314';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+      });
+
+      // Twine lashings where rungs meet rails
+      for (let i = 1; i < numRungs; i++) {
+        const rx = (len / numRungs) * i;
+        [-railOffset, railOffset].forEach((ry) => {
+          ctx.strokeStyle = '#92400e';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(rx - 3, ry - 3);
+          ctx.lineTo(rx + 3, ry + 3);
+          ctx.moveTo(rx + 3, ry - 3);
+          ctx.lineTo(rx - 3, ry + 3);
+          ctx.stroke();
+        });
+      }
+
+      ctx.restore();
+    }
+
+    function getSnakePointAt(snake, t, timeSec) {
+      const head = getTileCenter(snake.head);
+      const tail = getTileCenter(snake.tail);
+
+      const dx = tail.x - head.x;
+      const dy = tail.y - head.y;
+      const len = Math.hypot(dx, dy);
+      const nx = -dy / len;
+      const ny = dx / len;
+
+      // Stronger, faster slither when a player is actively sliding down this snake
+      const isSlithering = activeSnakeIndex === snake.index;
+      const speed = isSlithering ? 13 : 2.6;
+      const amp = (isSlithering ? tileSize * 0.34 : tileSize * 0.2) * Math.sin(Math.PI * t);
+      const wave = Math.sin(t * Math.PI * 3 - timeSec * speed + snake.index * 1.4) * amp;
+
+      return {
+        x: head.x + dx * t + nx * wave,
+        y: head.y + dy * t + ny * wave
+      };
+    }
+
+    function drawSnake(snake, index, timeSec) {
+      snake.index = index;
+      const segments = 28;
+      const pts = [];
+      for (let i = 0; i <= segments; i++) {
+        pts.push(getSnakePointAt(snake, i / segments, timeSec));
+      }
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Draw tapered body from tail to head
+      for (let i = segments; i >= 1; i--) {
+        const t = i / segments;
+        const radius = tileSize * (0.21 * (1 - t * 0.72) + 0.04);
+
+        // Shadow
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x + 2, pts[i].y + 3);
+        ctx.lineTo(pts[i - 1].x + 2, pts[i - 1].y + 3);
+        ctx.strokeStyle = 'rgba(0,0,0,0.14)';
+        ctx.lineWidth = radius * 2;
+        ctx.stroke();
+
+        // Outer border
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x, pts[i].y);
+        ctx.lineTo(pts[i - 1].x, pts[i - 1].y);
+        ctx.strokeStyle = snake.stripe;
+        ctx.lineWidth = radius * 2 + 2.5;
+        ctx.stroke();
+
+        // Main colored body
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x, pts[i].y);
+        ctx.lineTo(pts[i - 1].x, pts[i - 1].y);
+        ctx.strokeStyle = i % 3 === 0 ? snake.belly : snake.body;
+        ctx.lineWidth = radius * 2;
+        ctx.stroke();
+      }
+
+      // Snake Head at pts[0]
+      const headPt = pts[0];
+      const neckPt = pts[1];
+      const headAngle = Math.atan2(headPt.y - neckPt.y, headPt.x - neckPt.x);
+
+      ctx.translate(headPt.x, headPt.y);
+      ctx.rotate(headAngle);
+
+      // Flicking forked red tongue
+      const flick = Math.sin(timeSec * 8 + index) > 0.25 ? 1 : 0.35;
+      const tongueLen = tileSize * 0.28 * flick;
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(tileSize * 0.16, 0);
+      ctx.lineTo(tileSize * 0.16 + tongueLen, 0);
+      ctx.lineTo(tileSize * 0.16 + tongueLen + 4, -3.5);
+      ctx.moveTo(tileSize * 0.16 + tongueLen, 0);
+      ctx.lineTo(tileSize * 0.16 + tongueLen + 4, 3.5);
+      ctx.stroke();
+
+      // Head oval
+      const hr = tileSize * 0.24;
+      ctx.fillStyle = snake.body;
+      ctx.strokeStyle = snake.stripe;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, hr * 1.15, hr * 0.92, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Cute big eyes
+      const eyeX = hr * 0.32;
+      const eyeY = hr * 0.44;
+      [-eyeY, eyeY].forEach((ey) => {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(eyeX, ey, hr * 0.3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(eyeX + 1, ey, hr * 0.15, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.restore();
+    }
+
+    // ==========================================
+    // 8. DRAWING: CUTE ANIMAL CHARACTER TOKENS
+    // ==========================================
+    function drawPlayerCharacter(player) {
+      const r = tileSize * 0.31;
+
+      ctx.save();
+      ctx.translate(player.x, player.y - player.hopOffset);
+      ctx.scale(player.scaleX, player.scaleY);
+
+      // Ground shadow
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
+      ctx.beginPath();
+      ctx.ellipse(0, r * 0.85 + player.hopOffset * 0.5, r * 0.85, r * 0.32, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (player.animal === 'fox') {
+        // Ears
+        ctx.fillStyle = '#ea580c';
+        ctx.strokeStyle = '#7c2d12';
+        ctx.lineWidth = 1.8;
+        [[-1, -1], [1, -1]].forEach(([sx]) => {
+          ctx.beginPath();
+          ctx.moveTo(sx * r * 0.25, -r * 0.45);
+          ctx.lineTo(sx * r * 0.78, -r * 1.05);
+          ctx.lineTo(sx * r * 0.85, -r * 0.2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        // Head circle
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.85, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // White cheeks
+        ctx.fillStyle = '#fff7ed';
+        ctx.beginPath();
+        ctx.arc(-r * 0.35, r * 0.22, r * 0.38, 0, Math.PI * 2);
+        ctx.arc(r * 0.35, r * 0.22, r * 0.38, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Eyes & Nose
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.arc(-r * 0.3, -r * 0.08, r * 0.12, 0, Math.PI * 2);
+        ctx.arc(r * 0.3, -r * 0.08, r * 0.12, 0, Math.PI * 2);
+        ctx.arc(0, r * 0.22, r * 0.14, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Frog Eyes on top
+        ctx.fillStyle = '#22c55e';
+        ctx.strokeStyle = '#14532d';
+        ctx.lineWidth = 1.8;
+        [-r * 0.44, r * 0.44].forEach((ex) => {
+          ctx.beginPath();
+          ctx.arc(ex, -r * 0.68, r * 0.34, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(ex, -r * 0.68, r * 0.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.arc(ex, -r * 0.68, r * 0.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#22c55e';
+        });
+
+        // Frog Head
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 0.9, r * 0.76, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Rosy cheeks & smile
+        ctx.fillStyle = '#fda4af';
+        ctx.beginPath();
+        ctx.arc(-r * 0.48, r * 0.1, r * 0.16, 0, Math.PI * 2);
+        ctx.arc(r * 0.48, r * 0.1, r * 0.16, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#14532d';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(0, r * 0.08, r * 0.36, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    // ==========================================
+    // 9. ANIMATION HELPERS (HOPS, LADDERS, SNAKES)
+    // ==========================================
+    function wait(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    function animateHopToTile(player, targetTile, stepIndex) {
+      return new Promise((resolve) => {
+        const startX = player.x;
+        const startY = player.y;
+        const dest = getTileCenter(targetTile);
+        const duration = 210;
+        const startTime = performance.now();
+
+        sfx.hop(stepIndex);
+
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+          player.x = startX + (dest.x - startX) * ease;
+          player.y = startY + (dest.y - startY) * ease;
+          player.hopOffset = Math.sin(Math.PI * t) * (tileSize * 0.45);
+
+          // Squash & stretch
+          player.scaleX = 1 - Math.sin(Math.PI * t) * 0.14;
+          player.scaleY = 1 + Math.sin(Math.PI * t) * 0.18;
+
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            player.tile = targetTile;
+            player.x = dest.x;
+            player.y = dest.y;
+            player.hopOffset = 0;
+            player.scaleX = 1;
+            player.scaleY = 1;
+            updateHUD();
+            resolve();
+          }
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    function animateLadderClimb(player, ladder, ladderIdx) {
+      return new Promise((resolve) => {
+        activeLadderIndex = ladderIdx;
+        sfx.ladderClimb();
+
+        const start = getTileCenter(ladder.start);
+        const end = getTileCenter(ladder.end);
+        const duration = 680;
+        const startTime = performance.now();
+
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const ease = 1 - Math.pow(1 - t, 3);
+
+          // Side-to-side rung stepping wiggle
+          const rungWiggle = Math.sin(t * Math.PI * 8) * (tileSize * 0.08);
+          player.x = start.x + (end.x - start.x) * ease + rungWiggle;
+          player.y = start.y + (end.y - start.y) * ease;
+          player.hopOffset = Math.abs(Math.sin(t * Math.PI * 4)) * (tileSize * 0.14);
+
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            player.tile = ladder.end;
+            player.x = end.x;
+            player.y = end.y;
+            player.hopOffset = 0;
+            activeLadderIndex = -1;
+            updateHUD();
+            resolve();
+          }
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    function animateSnakeSlide(player, snake, snakeIdx) {
+      return new Promise((resolve) => {
+        activeSnakeIndex = snakeIdx;
+        snake.index = snakeIdx;
+        sfx.snakeSlide();
+
+        const duration = 880;
+        const startTime = performance.now();
+
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const ease = t * t * (3 - 2 * t);
+
+          const pt = getSnakePointAt(snake, ease, now / 1000);
+          player.x = pt.x;
+          player.y = pt.y;
+          player.scaleX = 1 + Math.sin(t * Math.PI * 6) * 0.15;
+          player.scaleY = 1 - Math.sin(t * Math.PI * 6) * 0.15;
+
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            const endPt = getTileCenter(snake.tail);
+            player.tile = snake.tail;
+            player.x = endPt.x;
+            player.y = endPt.y;
+            player.scaleX = 1;
+            player.scaleY = 1;
+            activeSnakeIndex = -1;
+            updateHUD();
+            resolve();
+          }
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    function separateOverlappingPlayers() {
+      if (players[0].tile === players[1].tile) {
+        const base = getTileCenter(players[0].tile);
+        players[0].x = base.x - tileSize * 0.17;
+        players[0].y = base.y - tileSize * 0.05;
+        players[1].x = base.x + tileSize * 0.17;
+        players[1].y = base.y + tileSize * 0.08;
+      }
+    }
+
+    // ==========================================
+    // 9B. TIMED TIMES-TABLE MATHS CHALLENGE
+    // ==========================================
+    function generateTimesTableQuestion() {
+      // 75% bias toward tricky times-table pairs (factors 6, 7, 8, 9, 11, 12)
+      const hardPairs = [
+        [6, 7], [6, 8], [6, 9], [6, 12],
+        [7, 6], [7, 7], [7, 8], [7, 9], [7, 11], [7, 12],
+        [8, 6], [8, 7], [8, 8], [8, 9], [8, 11], [8, 12],
+        [9, 6], [9, 7], [9, 8], [9, 9], [9, 11], [9, 12],
+        [11, 7], [11, 8], [11, 9], [11, 11], [11, 12],
+        [12, 6], [12, 7], [12, 8], [12, 9], [12, 11], [12, 12]
+      ];
+
+      let a, b;
+      if (Math.random() < 0.75) {
+        const pair = hardPairs[Math.floor(Math.random() * hardPairs.length)];
+        a = pair[0];
+        b = pair[1];
+      } else {
+        // Remaining 25%: easier 2x to 12x pairs (at least one factor in 2, 3, 4, 5, or 10)
+        const easyFactors = [2, 3, 4, 5, 10];
+        const f1 = easyFactors[Math.floor(Math.random() * easyFactors.length)];
+        const f2 = Math.floor(Math.random() * 11) + 2; // 2..12
+        if (Math.random() < 0.5) {
+          a = f1;
+          b = f2;
+        } else {
+          a = f2;
+          b = f1;
+        }
+      }
+
+      const correct = a * b;
+      const distractors = new Set();
+
+      // Build plausible nearby multiples & off-by-one/two candidates
+      const candidatePool = [
+        a * (b + 1),
+        a * (b - 1),
+        (a + 1) * b,
+        (a - 1) * b,
+        correct + a,
+        correct - a,
+        correct + b,
+        correct - b,
+        correct + 2,
+        correct - 2,
+        correct + 10,
+        correct - 10
+      ];
+
+      for (const cand of candidatePool) {
+        if (cand > 0 && cand !== correct && distractors.size < 8) {
+          distractors.add(cand);
+        }
+      }
+
+      while (distractors.size < 6) {
+        const f1 = Math.floor(Math.random() * 11) + 2;
+        const f2 = Math.floor(Math.random() * 11) + 2;
+        const val = f1 * f2;
+        if (val !== correct) distractors.add(val);
+      }
+
+      const shuffledDistractors = Array.from(distractors).sort(() => Math.random() - 0.5);
+      const options = [correct, ...shuffledDistractors.slice(0, 3)].sort(() => Math.random() - 0.5);
+
+      return {
+        question: `What is ${a} x ${b} ?`,
+        correct,
+        options
+      };
+    }
+
+    function runSnakeMathChallenge(pLabel, isCpuTurn, optionsConfig = {}) {
+      return new Promise((resolve) => {
+        const {
+          timeLimitMs = 10000,
+          badgeText = '🐍 Snake Dodge!',
+          badgeClass = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold',
+          promptText = isCpuTurn
+            ? `${pLabel} is answering to dodge the snake...`
+            : `${pLabel}: Answer in ${Math.round(timeLimitMs / 1000)} seconds to stay safe!`,
+          successText = '🎉 Safe! Saved from the snake!',
+          failWrongText = '🐍 Oh no! Wrong answer!',
+          failTimeoutText = "⏰ Time's up! Down the snake!"
+        } = optionsConfig;
+
+        const { question, correct, options } = generateTimesTableQuestion();
+        const totalSeconds = Math.round(timeLimitMs / 1000);
+        let resolved = false;
+        let rafId = null;
+        let cpuTimeoutId = null;
+        let lastSecondTick = totalSeconds;
+
+        const badgeEl = mathModal.querySelector('span.inline-flex');
+        if (badgeEl) {
+          badgeEl.textContent = badgeText;
+          badgeEl.className = badgeClass;
+        }
+
+        mathQuestionText.textContent = question;
+        mathWhoLabel.textContent = promptText;
+        mathFeedback.textContent = '';
+        mathFeedback.className = 'min-h-[24px] text-sm font-bold text-slate-700';
+        mathTimerText.textContent = `${(timeLimitMs / 1000).toFixed(1)}s`;
+        mathTimerBar.style.width = '100%';
+
+        // Reset button styles and bind handlers
+        mathOptionBtns.forEach((btn, idx) => {
+          const val = options[idx];
+          btn.textContent = val;
+          btn.disabled = isCpuTurn;
+          btn.className = 'math-opt btn-game py-3 px-2 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 text-xl font-bold text-slate-800 shadow-sm';
+          btn.onclick = () => {
+            if (resolved || isCpuTurn) return;
+            finishChallenge(val === correct, btn);
+          };
+        });
+
+        mathModal.classList.remove('hidden');
+        mathModal.classList.add('flex');
+
+        const startTime = performance.now();
+
+        function finishChallenge(isSuccess, chosenBtn = null, timedOut = false) {
+          if (resolved) return;
+          resolved = true;
+          if (rafId) cancelAnimationFrame(rafId);
+          if (cpuTimeoutId) clearTimeout(cpuTimeoutId);
+
+          mathOptionBtns.forEach((btn) => {
+            btn.disabled = true;
+            const btnVal = Number(btn.textContent);
+            if (btnVal === correct) {
+              btn.className = 'math-opt py-3 px-2 rounded-2xl bg-emerald-500 border-2 border-emerald-700 text-xl font-bold text-white shadow-sm';
+            } else if (btn === chosenBtn && !isSuccess) {
+              btn.className = 'math-opt py-3 px-2 rounded-2xl bg-rose-500 border-2 border-rose-700 text-xl font-bold text-white shadow-sm';
+            }
+          });
+
+          if (isSuccess) {
+            sfx.mathSaved();
+            mathFeedback.textContent = successText;
+            mathFeedback.className = 'min-h-[24px] text-sm font-bold text-emerald-600';
+          } else {
+            mathFeedback.textContent = timedOut ? failTimeoutText : failWrongText;
+            mathFeedback.className = 'min-h-[24px] text-sm font-bold text-rose-600';
+          }
+
+          setTimeout(() => {
+            mathModal.classList.add('hidden');
+            mathModal.classList.remove('flex');
+            resolve(isSuccess);
+          }, 850);
+        }
+
+        // Simulate realistic CPU attempt (~60% accuracy, scaled to timer)
+        if (isCpuTurn) {
+          const minDelay = Math.min(1200, timeLimitMs * 0.35);
+          const spanDelay = Math.min(1400, timeLimitMs * 0.35);
+          const cpuDelay = minDelay + Math.random() * spanDelay;
+          cpuTimeoutId = setTimeout(() => {
+            const cpuGetsItRight = Math.random() < 0.6;
+            const targetBtn = cpuGetsItRight
+              ? mathOptionBtns.find((b) => Number(b.textContent) === correct)
+              : mathOptionBtns.find((b) => Number(b.textContent) !== correct);
+            finishChallenge(cpuGetsItRight, targetBtn, false);
+          }, cpuDelay);
+        }
+
+        function tickTimer(now) {
+          if (resolved) return;
+          const elapsed = now - startTime;
+          const remaining = Math.max(0, timeLimitMs - elapsed);
+          const pct = (remaining / timeLimitMs) * 100;
+
+          mathTimerBar.style.width = `${pct}%`;
+          mathTimerText.textContent = `${(remaining / 1000).toFixed(1)}s`;
+
+          const secCeil = Math.ceil(remaining / 1000);
+          if (secCeil < lastSecondTick && secCeil > 0) {
+            lastSecondTick = secCeil;
+            sfx.timerTick();
+          }
+
+          if (remaining <= 0) {
+            finishChallenge(false, null, true);
+          } else {
+            rafId = requestAnimationFrame(tickTimer);
+          }
+        }
+
+        rafId = requestAnimationFrame(tickTimer);
+      });
+    }
+
+    // ==========================================
+    // 10. TURN EXECUTION & GAME RULES
+    // ==========================================
+    async function handleRoll() {
+      if (isAnimating || gameOver) return;
+      isAnimating = true;
+      rollBtn.disabled = true;
+
+      const player = players[currentTurn];
+      const pLabel = currentTurn === 0 ? 'Player 1 (Fox)' : (vsCpu ? 'CPU (Frog)' : 'Player 2 (Frog)');
+      const isCpuTurn = currentTurn === 1 && vsCpu;
+
+      diceBox.classList.add('dice-rolling');
+      statusBanner.textContent = `${pLabel} is rolling...`;
+
+      for (let i = 0; i < 8; i++) {
+        diceValue = Math.floor(Math.random() * 6) + 1;
+        renderDiceFace(diceValue);
+        sfx.diceTick();
+        await wait(65);
+      }
+      diceBox.classList.remove('dice-rolling');
+
+      const rolled = Math.floor(Math.random() * 6) + 1;
+      diceValue = rolled;
+      renderDiceFace(rolled);
+      sfx.diceTick();
+
+      statusBanner.textContent = `${pLabel} rolled a ${rolled}!`;
+      await wait(300);
+
+      const target = player.tile + rolled;
+      if (target <= 100) {
+        for (let step = player.tile + 1; step <= target; step++) {
+          await animateHopToTile(player, step, step);
+        }
+
+        if (player.tile === 100) {
+          triggerVictory(player, pLabel);
+          return;
+        }
+      } else {
+        const overshoot = target - 100;
+        for (let step = player.tile + 1; step <= 100; step++) {
+          await animateHopToTile(player, step, step);
+        }
+
+        statusBanner.textContent = `👑 Over rolled by ${overshoot}! Answer in 3s to win!`;
+        await wait(220);
+
+        const wonOnOvershoot = await runSnakeMathChallenge(pLabel, isCpuTurn, {
+          timeLimitMs: 3000,
+          badgeText: '👑 Finish Line Challenge!',
+          badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold',
+          promptText: isCpuTurn
+            ? `${pLabel} is trying a 3s finish-line question...`
+            : `${pLabel}: Rolled ${overshoot} over 100! Answer in 3s to win!`,
+          successText: '🏆 Nailed it! Crown claimed!',
+          failWrongText: `↩️ Wrong! Moving back ${overshoot} spaces!`,
+          failTimeoutText: `⏰ Time's up! Moving back ${overshoot} spaces!`
+        });
+
+        if (wonOnOvershoot) {
+          triggerVictory(player, pLabel);
+          return;
+        }
+
+        const bounceDest = Math.max(1, player.tile - overshoot);
+        statusBanner.textContent = `Moving back ${overshoot} spaces to tile ${bounceDest}...`;
+        for (let step = player.tile - 1; step >= bounceDest; step--) {
+          await animateHopToTile(player, step, step);
+        }
+      }
+
+      const ladderIdx = LADDERS.findIndex((l) => l.start === player.tile);
+      if (ladderIdx !== -1) {
+        const ladder = LADDERS[ladderIdx];
+        statusBanner.textContent = `🎋 Yay! Climbing bamboo ladder ${ladder.start} → ${ladder.end}!`;
+        await wait(220);
+        await animateLadderClimb(player, ladder, ladderIdx);
+      }
+
+      const snakeIdx = SNAKES.findIndex((s) => s.head === player.tile);
+      if (snakeIdx !== -1) {
+        const snake = SNAKES[snakeIdx];
+        statusBanner.textContent = `🐍 Snake head! Answer in 10s to stay on tile ${snake.head}!`;
+        await wait(200);
+
+        const savedFromSnake = await runSnakeMathChallenge(pLabel, isCpuTurn, {
+          timeLimitMs: 10000,
+          badgeText: '🐍 Snake Dodge!',
+          badgeClass: 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold'
+        });
+        if (savedFromSnake) {
+          statusBanner.textContent = `🛡️ ${pLabel} dodged the snake and stayed on tile ${snake.head}!`;
+          await wait(350);
+        } else {
+          statusBanner.textContent = `🐍 Oh no! Slithering down snake ${snake.head} → ${snake.tail}!`;
+          await wait(200);
+          await animateSnakeSlide(player, snake, snakeIdx);
+        }
+      }
+
+      separateOverlappingPlayers();
+
+      if (rolled === 6) {
+        statusBanner.textContent = `🎲 Rolled a 6! ${pLabel} gets a bonus roll!`;
+        isAnimating = false;
+        updateTurnUI();
+        if (currentTurn === 1 && vsCpu) {
+          await wait(650);
+          handleRoll();
+        } else {
+          rollBtn.disabled = false;
+        }
+        return;
+      }
+
+      currentTurn = currentTurn === 0 ? 1 : 0;
+      isAnimating = false;
+      updateTurnUI();
+
+      const nextLabel = currentTurn === 0 ? 'Player 1 (Fox)' : (vsCpu ? 'CPU (Frog)' : 'Player 2 (Frog)');
+      statusBanner.textContent = `${nextLabel}'s turn!`;
+
+      if (currentTurn === 1 && vsCpu) {
+        rollBtn.disabled = true;
+        rollBtnText.textContent = 'CPU TURN...';
+        await wait(700);
+        handleRoll();
+      } else {
+        rollBtn.disabled = false;
+        rollBtnText.textContent = 'ROLL DICE';
+      }
+    }
+
+    function triggerVictory(winner, label) {
+      gameOver = true;
+      isAnimating = false;
+      sfx.winFanfare();
+      spawnConfetti();
+
+      statusBanner.textContent = `🏆 ${label} reached 100 and won!`;
+      winEmoji.textContent = winner.animal === 'fox' ? '🦊🏆' : '🐸🏆';
+      winTitle.textContent = `${label} Wins!`;
+      winSubtitle.textContent = 'First to reach the golden crown on tile 100!';
+      winModal.classList.remove('hidden');
+      winModal.classList.add('flex');
+    }
+
+    // ==========================================
+    // 11. CONFETTI & MAIN RENDER LOOP
+    // ==========================================
+    function spawnConfetti() {
+      const colors = ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#a855f7'];
+      confetti = Array.from({ length: 70 }, () => ({
+        x: Math.random() * boardSize,
+        y: -Math.random() * boardSize * 0.5,
+        vx: (Math.random() - 0.5) * 2.5,
+        vy: 1.8 + Math.random() * 2.5,
+        size: 5 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function renderLoop(now) {
+      const timeSec = now / 1000;
+      ctx.clearRect(0, 0, boardSize, boardSize);
+
+      drawBoard();
+
+      LADDERS.forEach((ladder, idx) => drawBambooLadder(ladder, idx, timeSec));
+      SNAKES.forEach((snake, idx) => drawSnake(snake, idx, timeSec));
+
+      // Draw inactive player first so active player renders on top
+      const order = currentTurn === 0 ? [1, 0] : [0, 1];
+      order.forEach((idx) => drawPlayerCharacter(players[idx]));
+
+      // Render confetti if game won
+      if (confetti.length > 0) {
+        confetti.forEach((c) => {
+          c.x += c.vx;
+          c.y += c.vy;
+          c.rot += 0.08;
+          if (c.y > boardSize) c.y = -10;
+
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+          ctx.restore();
+        });
+      }
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    // ==========================================
+    // 12. HUD, UI STATE & EVENT LISTENERS
+    // ==========================================
+    function updateHUD() {
+      p1TileEl.textContent = players[0].tile;
+      p2TileEl.textContent = players[1].tile;
+      p2NameEl.textContent = vsCpu ? 'CPU (Frog)' : 'Player 2 (Frog)';
+    }
+
+    function updateTurnUI() {
+      if (currentTurn === 0) {
+        p1Card.classList.add('border-rose-500', 'bg-white/95', 'shadow-md');
+        p1Card.classList.remove('border-transparent', 'bg-white/75', 'shadow-sm');
+        p1TurnBadge.classList.remove('hidden');
+
+        p2Card.classList.remove('border-sky-500', 'bg-white/95', 'shadow-md');
+        p2Card.classList.add('border-transparent', 'bg-white/75', 'shadow-sm');
+        p2TurnBadge.classList.add('hidden');
+        rollBtnText.textContent = 'ROLL DICE';
+      } else {
+        p2Card.classList.add('border-sky-500', 'bg-white/95', 'shadow-md');
+        p2Card.classList.remove('border-transparent', 'bg-white/75', 'shadow-sm');
+        p2TurnBadge.classList.remove('hidden');
+
+        p1Card.classList.remove('border-rose-500', 'bg-white/95', 'shadow-md');
+        p1Card.classList.add('border-transparent', 'bg-white/75', 'shadow-sm');
+        p1TurnBadge.classList.add('hidden');
+        rollBtnText.textContent = vsCpu ? 'CPU TURN...' : 'ROLL DICE';
+      }
+    }
+
+    function resetGame() {
+      gameOver = false;
+      isAnimating = false;
+      currentTurn = 0;
+      confetti = [];
+      activeSnakeIndex = -1;
+      activeLadderIndex = -1;
+
+      players.forEach((p) => {
+        p.tile = 1;
+        p.hopOffset = 0;
+        p.scaleX = 1;
+        p.scaleY = 1;
+      });
+
+      winModal.classList.add('hidden');
+      winModal.classList.remove('flex');
+      mathModal.classList.add('hidden');
+      mathModal.classList.remove('flex');
+
+      rollBtn.disabled = false;
+      rollBtnText.textContent = 'ROLL DICE';
+      renderDiceFace(6);
+      resizeCanvas();
+      separateOverlappingPlayers();
+      updateHUD();
+      updateTurnUI();
+      statusBanner.textContent = 'New game! Tap "Roll Dice" to start.';
+    }
+
+    rollBtn.addEventListener('click', handleRoll);
+
+    modeBtn.addEventListener('click', () => {
+      if (isAnimating) return;
+      vsCpu = !vsCpu;
+      modeIcon.textContent = vsCpu ? '🤖' : '👥';
+      modeLabel.textContent = vsCpu ? 'vs CPU' : '2 Players';
+      resetGame();
+    });
+
+    soundBtn.addEventListener('click', () => {
+      sfx.muted = !sfx.muted;
+      soundBtn.textContent = sfx.muted ? '🔇' : '🔊';
+    });
+
+    resetBtn.addEventListener('click', resetGame);
+    playAgainBtn.addEventListener('click', resetGame);
+
+    window.addEventListener('load', () => {
+      renderDiceFace(6);
+      resizeCanvas();
+      separateOverlappingPlayers();
+      updateHUD();
+      updateTurnUI();
+      requestAnimationFrame(renderLoop);
+    });
+  </script>
+</body>
+</html>
